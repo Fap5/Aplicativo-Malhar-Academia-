@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ja Malhar - App de Treino</title>
+    <style>
+        :root {
+            --vermelho: #ff0000;
+            --preto-fundo: #0a0a0a;
+            --preto-card: #161616;
+            --branco: #ffffff;
+            --cinza: #333333;
+            --pix-color: #32bcad;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--preto-fundo);
+            color: var(--branco);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        #app {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* --- TELA DE LOGIN --- */
+        .login-screen {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .logo {
+            color: var(--vermelho);
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            letter-spacing: -2px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 16px;
+            background: var(--preto-card);
+            border: 1px solid var(--cinza);
+            color: white;
+            border-radius: 12px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .btn-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--vermelho);
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.7rem;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: var(--vermelho);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* --- TELA PRINCIPAL --- */
+        #main-content { display: none; }
+
+        .user-bar {
+            border-bottom: 1px solid var(--cinza);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        .user-bar h2 { margin: 0; font-size: 1.2rem; }
+
+        .days-nav {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scrollbar-width: none;
+        }
+        .days-nav::-webkit-scrollbar { display: none; }
+
+        .day-btn {
+            background: var(--preto-card);
+            padding: 12px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-weight: bold;
+            border: 1px solid var(--cinza);
+        }
+
+        .day-btn.selected {
+            background-color: var(--vermelho) !important;
+            border-color: var(--vermelho) !important;
+            color: white !important;
+        }
+
+        .ex-card {
+            background: var(--preto-card);
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            border-left: 5px solid var(--vermelho);
+        }
+
+        .ex-info { flex: 1; }
+        .ex-info h3 { margin: 0 0 10px 0; font-size: 1.1rem; }
+
+        .set-opt {
+            background: #252525;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        .set-opt.active { background: var(--vermelho); }
+
+        .muscle-view {
+            width: 70px;
+            text-align: center;
+            border-left: 1px solid var(--cinza);
+            border-right: 1px solid var(--cinza);
+            margin: 0 15px;
+        }
+        .muscle-icon { font-size: 1.5rem; display: block; }
+        .muscle-label { font-size: 0.6rem; color: var(--vermelho); font-weight: bold; }
+
+        .btn-check {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #222;
+            border: 2px solid var(--cinza);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .btn-check.done { background: #00ff44; color: black; border-color: #00ff44; }
+
+        /* --- OBSERVAÇÕES / PRODUTOS --- */
+        .obs-container {
+            margin-top: 25px;
+            padding: 15px;
+            background: #1a0000;
+            border-radius: 15px;
+            border: 1px dashed var(--vermelho);
+            margin-bottom: 20px;
+        }
+
+        .obs-title {
+            color: var(--vermelho);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .obs-item {
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .prof-box {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #440000;
+            color: #ffcccc;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        /* --- BOTÃO APOIO PIX --- */
+        .pix-support-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: #ffffff;
+            color: #000000;
+            border: 2px solid var(--pix-color);
+            border-radius: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .pix-support-btn:active { transform: scale(0.98); }
+        .pix-support-btn span { color: var(--pix-color); font-weight: 900; }
+
+        .error { color: var(--vermelho); margin-top: 10px; display: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="app">
+    <div id="login-screen" class="login-screen">
+        <div class="logo">Ja Malhar</div>
+        <div class="input-group"><input type="text" id="nome-aluno" placeholder="Nome do Aluno"></div>
+        <div class="input-group"><input type="text" id="cpf-aluno" placeholder="CPF"></div>
+        <div class="input-group">
+            <input type="password" id="senha-aluno" placeholder="Senha">
+            <button class="btn-toggle" onclick="togglePass()">VER</button>
+        </div>
+        <p id="login-err" class="error">Senha incorreta!</p>
+        <button class="btn-login" onclick="acessar()">ENTRAR</button>
+
+        <a href="https://pag.ae/81HRHA4Qr" target="_blank" class="pix-support-btn" style="margin-top: 40px;">
+             Apoie o Projeto via <span>PIX</span> PagSeguro
+        </a>
+    </div>
+
+    <div id="main-content">
+        <div class="user-bar">
+            <h2>Aluno: <span id="user-name" style="color: var(--vermelho);">---</span></h2>
+        </div>
+
+        <div class="days-nav">
+            <div class="day-btn selected" onclick="loadWorkout('segunda', this)">Segunda</div>
+            <div class="day-btn" onclick="loadWorkout('terça', this)">Terça</div>
+            <div class="day-btn" onclick="loadWorkout('quarta', this)">Quarta</div>
+            <div class="day-btn" onclick="loadWorkout('quinta', this)">Quinta</div>
+            <div class="day-btn" onclick="loadWorkout('sexta', this)">Sexta</div>
+            <div class="day-btn" onclick="loadWorkout('sábado', this)">Sábado</div>
+        </div>
+
+        <div id="workout-list"></div>
+
+        <div class="obs-container">
+            <span class="obs-title">📢 Observações e Produtos</span>
+            <div class="obs-item"><span>Água com Gás</span> <b>R$ 3,00</b></div>
+            <div class="obs-item"><span>Água sem Gás</span> <b>R$ 2,50</b></div>
+            <div class="prof-box">
+                <b>Plano com Acompanhamento:</b><br>
+                Para aumentar seus resultados, fale com o <b>Professor Anderson</b>.
+            </div>
+        </div>
+
+        <a href="https://pag.ae/81HRHA4Qr" target="_blank" class="pix-support-btn">
+             Apoie nosso App via <span>PIX</span>
+        </a>
+    </div>
+</div>
+
+<script>
+    const treinos = {
+        segunda: [{n: "Supino Reto", m: "PEITO", i: "🏋️"}, {n: "Tríceps Corda", m: "TRÍCEPS", i: "💪"}],
+        terça: [{n: "Leg Press 45", m: "PERNA", i: "🦵"}, {n: "Cadeira Extensora", m: "COXA", i: "🦵"}],
+        quarta: [{n: "Puxada Aberta", m: "COSTAS", i: "👐"}, {n: "Rosca Direta", m: "BÍCEPS", i: "💪"}],
+        quinta: [{n: "Mesa Flexora", m: "PERNA", i: "🦵"}, {n: "Elevação Pélvica", m: "GLÚTEO", i: "🍑"}],
+        sexta: [{n: "Desenvolvimento", m: "OMBRO", i: "🛡️"}, {n: "Elev. Lateral", m: "OMBRO", i: "🛡️"}],
+        sábado: [{n: "Abdominal", m: "CORE", i: "🧱"}, {n: "Esteira 20min", m: "CARDIO", i: "🏃"}]
+    };
+
+    function togglePass() {
+        const pin = document.getElementById('senha-aluno');
+        pin.type = pin.type === 'password' ? 'text' : 'password';
+    }
+
+    function acessar() {
+        const nome = document.getElementById('nome-aluno').value;
+        const senha = document.getElementById('senha-aluno').value;
+        if(senha === "123jamalhar") {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('main-content').style.display = 'block';
+            document.getElementById('user-name').innerText = nome || "Atleta";
+            loadWorkout('segunda');
+        } else {
+            document.getElementById('login-err').style.display = 'block';
+        }
+    }
+
+    function loadWorkout(dia, btn) {
+        if(btn) {
+            document.querySelectorAll('.day-btn').forEach(d => d.classList.remove('selected'));
+            btn.classList.add('selected');
+        }
+        const container = document.getElementById('workout-list');
+        container.innerHTML = "";
+        treinos[dia].forEach(ex => {
+            const card = document.createElement('div');
+            card.className = 'ex-card';
+            card.innerHTML = `
+                <div class="ex-info">
+                    <h3>${ex.n}</h3>
+                    <div class="sets-toggle">
+                        <span class="set-opt active" onclick="this.parentElement.querySelectorAll('.set-opt').forEach(o=>o.classList.remove('active'));this.classList.add('active')">3 X 12</span>
+                        <span class="set-opt" onclick="this.parentElement.querySelectorAll('.set-opt').forEach(o=>o.classList.remove('active'));this.classList.add('active')">4 X 12</span>
+                    </div>
+                </div>
+                <div class="muscle-view">
+                    <span class="muscle-icon">${ex.i}</span>
+                    <span class="muscle-label">${ex.m}</span>
+                </div>
+                <div class="btn-check" onclick="this.classList.toggle('done')">✓</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+</script>
+
+</body>
+</html>
